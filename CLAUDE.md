@@ -14,12 +14,33 @@ task-board is a task management application built with React (Vite).
 - Display completed tasks in gray
 - Tasks persist in `localStorage` and survive a page reload
 
+## デプロイ先
+
+https://sakaguchi-zit.github.io/task-board/
+
+## 技術スタック
+
+- React 19 (`react` / `react-dom`)
+- Vite 8 + `@vitejs/plugin-react`
+- Oxlint（`npm run lint`）
+- プレーンCSS（CSS-in-JSやUIフレームワークは未使用。コンポーネントごとに同名の `.css` を用意）
+- ブラウザの `localStorage`（タスクデータの永続化。サーバー/DBは無し）
+- GitHub Actions + GitHub Pages（デプロイ）
+
+## コンポーネントの命名規約
+
+- コンポーネントファイルはPascalCase（`TaskBoard.jsx`、`TaskForm.jsx`、`TaskItem.jsx`、`TaskList.jsx`）とし、1ファイル1コンポーネント・デフォルトエクスポートとする。
+- スタイルが必要なコンポーネントは同名の `.css` を同じディレクトリに置く（例: `TaskBoard.jsx` ↔ `TaskBoard.css`）。
+- CSSクラス名はBEM形式（`block` / `block__element` / `block--modifier`）に従う。例: `task-item`、`task-item__label`、`task-item--completed`。
+- 子コンポーネントに渡すイベントハンドラのpropは `on<Action>`（`onAdd`、`onToggle`、`onDelete`）、それを実装する側の関数は `handle<Action>`（`handleAdd`、`handleToggle`、`handleDelete`）に統一する。
+
 ## Commands
 
 - `npm install` — install dependencies
 - `npm run dev` — start the Vite dev server
 - `npm run build` — production build
 - `npm run preview` — preview the production build locally
+- `npm run lint` — run Oxlint
 
 ## Architecture
 
