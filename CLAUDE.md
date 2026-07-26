@@ -12,6 +12,7 @@ task-board is a task management application built with React (Vite).
 - Toggle a task's completed/incomplete state via a checkbox
 - Delete a task
 - Display completed tasks in gray
+- Tasks persist in `localStorage` and survive a page reload
 
 ## Commands
 
@@ -23,7 +24,7 @@ task-board is a task management application built with React (Vite).
 ## Architecture
 
 - `src/App.jsx` renders `TaskBoard`, the single top-level feature component.
-- `src/components/TaskBoard.jsx` owns all task state (`{ id, text, completed }[]`) via `useState` and passes handlers (`onAdd`/`onToggle`/`onDelete`) down. There is no external state store or persistence — task state resets on page reload.
+- `src/components/TaskBoard.jsx` owns all task state (`{ id, text, completed }[]`) via `useState` and passes handlers (`onAdd`/`onToggle`/`onDelete`) down. State is initialized from and synced to `localStorage` (key `task-board:tasks`) so tasks survive a reload; there is no server-side store.
 - `src/components/TaskForm.jsx`, `TaskList.jsx`, `TaskItem.jsx` are presentational children driven entirely by props from `TaskBoard`.
 - Completed styling is applied via the `task-item--completed` class in `src/components/TaskBoard.css`, toggled from `task.completed`.
 
