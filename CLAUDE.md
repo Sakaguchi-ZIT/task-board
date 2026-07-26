@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-task-board is a task management application built with React.
+task-board is a task management application built with React (Vite).
 
 ### Features
 
@@ -12,6 +12,20 @@ task-board is a task management application built with React.
 - Toggle a task's completed/incomplete state via a checkbox
 - Delete a task
 - Display completed tasks in gray
+
+## Commands
+
+- `npm install` — install dependencies
+- `npm run dev` — start the Vite dev server
+- `npm run build` — production build
+- `npm run preview` — preview the production build locally
+
+## Architecture
+
+- `src/App.jsx` renders `TaskBoard`, the single top-level feature component.
+- `src/components/TaskBoard.jsx` owns all task state (`{ id, text, completed }[]`) via `useState` and passes handlers (`onAdd`/`onToggle`/`onDelete`) down. There is no external state store or persistence — task state resets on page reload.
+- `src/components/TaskForm.jsx`, `TaskList.jsx`, `TaskItem.jsx` are presentational children driven entirely by props from `TaskBoard`.
+- Completed styling is applied via the `task-item--completed` class in `src/components/TaskBoard.css`, toggled from `task.completed`.
 
 ## Git Workflow
 
