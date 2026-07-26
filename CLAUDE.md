@@ -28,6 +28,12 @@ task-board is a task management application built with React (Vite).
 - `src/components/TaskForm.jsx`, `TaskList.jsx`, `TaskItem.jsx` are presentational children driven entirely by props from `TaskBoard`.
 - Completed styling is applied via the `task-item--completed` class in `src/components/TaskBoard.css`, toggled from `task.completed`.
 
+## Deployment
+
+- Deployed to GitHub Pages at `https://sakaguchi-zit.github.io/task-board/` via `.github/workflows/deploy.yml`, which builds and publishes `dist/` on every push to `main`.
+- `vite.config.js` sets `base: '/task-board/'` to match the project-page subpath; if the repo is ever renamed, update this to match.
+- One-time repo setting required (not automatable from here): in GitHub, Settings → Pages → Source → "GitHub Actions".
+
 ## Git Workflow
 
 - Every time code is changed, commit the change and push it to GitHub. Do not leave changes uncommitted/unpushed at the end of a task.
